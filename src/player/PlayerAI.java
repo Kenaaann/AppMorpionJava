@@ -5,17 +5,17 @@ import java.util.Scanner;
 import model.Plateau;
 
 public class PlayerAI extends Player{
-    private char ennemySigne;
+    private final char ENNEMY_SIGNE;
 
     public PlayerAI(String name, char signe, char ennemySigne){
         super(name,signe);
-        this.ennemySigne = ennemySigne;
+        this.ENNEMY_SIGNE = ennemySigne;
     }
 
     @Override
     public int[] joeurUnTour(Plateau plateau, Scanner sc){
         int[] gagner = plateau.trouverCoupGagnant(this.getSigne());
-        int[] bloquer = plateau.trouverCoupGagnant(this.ennemySigne);
+        int[] bloquer = plateau.trouverCoupGagnant(this.ENNEMY_SIGNE);
         Random rand = new Random();
         int[] jouerRandom = new int[]{};
         do{
