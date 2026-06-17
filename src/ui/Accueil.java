@@ -34,13 +34,15 @@ public class Accueil extends Application{
 
     @Override
     public void start (Stage stage){
-        Scene scene = new Scene(createAccueil(stage), 400, 500);
-        stage.setTitle("Morpion");
+        Scene scene = new Scene(createAccueil(stage), 400, 600);
         stage.setScene(scene);
+        stage.setResizable(false);
         stage.show();
     }
 
     public VBox createAccueil(Stage stage){
+        stage.setTitle("Accueil");
+
         Label title = new Label("Morpion");
         title.setStyle("-fx-font-size: 34px;");
         Label nameCreator = new Label("By Kenan");
@@ -65,14 +67,14 @@ public class Accueil extends Application{
             cross.setStyle("-fx-background-color: lightblue; -fx-text-fill: black; -fx-min-width: 100px");
             circle.setStyle("-fx-background-color: lightgray; -fx-text-fill: black; -fx-min-width: 100px");
             this.playerHuman = new PlayerHuman(username.getText(), 'X');
-            this.playerAI = new PlayerAI("L'IA de Kenan", 'O', this.playerHuman.getSigne());
+            this.playerAI = new PlayerAI("KenanAI", 'O', this.playerHuman.getSigne());
         });
 
         circle.setOnAction(e -> {
             circle.setStyle("-fx-background-color: lightblue; -fx-text-fill: black; -fx-min-width: 100px");
             cross.setStyle("-fx-background-color: lightgray; -fx-text-fill: black; -fx-min-width: 100px");
             this.playerHuman = new PlayerHuman(username.getText(), 'O');
-            this.playerAI = new PlayerAI("L'IA de Kenan", 'X', this.playerHuman.getSigne());
+            this.playerAI = new PlayerAI("KenanAI", 'X', this.playerHuman.getSigne());
         });
 
         HBox buttons = new HBox(20, cross, circle);
@@ -89,7 +91,7 @@ public class Accueil extends Application{
                 erreur.setText("Veuillez remplir votre username et cocher votre signe.");
             } else{
                 PlayingGrid playingGrid = new PlayingGrid();
-                ChangePage.changePageWithFade(stage, playingGrid.createLayout(this.playerHuman, this.playerAI, this.plateau));
+                ChangePage.changePageWithFade(stage, playingGrid.createLayout(this.playerHuman, this.playerAI, this.plateau, stage));
             }
         });
 
