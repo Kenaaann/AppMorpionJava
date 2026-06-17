@@ -1,6 +1,5 @@
 package player;
 
-import java.util.Scanner;
 import model.Plateau;
 
 public abstract class Player {
@@ -25,5 +24,5 @@ public abstract class Player {
         return this.SIGNE;
     }
 
-    public abstract int[] joeurUnTour(Plateau plateau, Scanner sc);
+    public abstract int[] joeurUnTour(Plateau plateau);
 }
