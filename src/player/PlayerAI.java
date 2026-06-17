@@ -1,7 +1,6 @@
 package player;
 
 import java.util.Random;
-import java.util.Scanner;
 import model.Plateau;
 
 public class PlayerAI extends Player{
@@ -13,7 +12,7 @@ public class PlayerAI extends Player{
     }
 
     @Override
-    public int[] joeurUnTour(Plateau plateau, Scanner sc){
+    public int[] joeurUnTour(Plateau plateau){
         int[] gagner = plateau.trouverCoupGagnant(this.getSigne());
         int[] bloquer = plateau.trouverCoupGagnant(this.ENNEMY_SIGNE);
         Random rand = new Random();
