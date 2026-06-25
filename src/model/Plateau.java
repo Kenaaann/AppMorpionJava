@@ -2,6 +2,20 @@ package model;
 
 public class Plateau {
     private final char[][] plateau;
+    private final static int[][][] COMBOS = new int[][][]{
+                                // lignes
+                                {{0,0},{0,1},{0,2}},
+                                {{1,0},{1,1},{1,2}},
+                                {{2,0},{2,1},{2,2}},
+                                // colonnes
+                                {{0,0},{1,0},{2,0}},
+                                {{0,1},{1,1},{2,1}},
+                                {{0,2},{1,2},{2,2}},
+                                // diagonale
+                                {{0,0},{1,1},{2,2}},
+                                //anti-diagonale
+                                {{0,2},{1,1},{2,0}}
+                            };
 
     public Plateau(){
         this.plateau = new char[3][3];
@@ -60,26 +74,13 @@ public class Plateau {
     }
 
     public int[] trouverCoupGagnant(char signe){
-        int[][][] combos = new int[][][]{
-                                // lignes
-                                {{0,0},{0,1},{0,2}},
-                                {{1,0},{1,1},{1,2}},
-                                {{2,0},{2,1},{2,2}},
-                                // colonnes
-                                {{0,0},{1,0},{2,0}},
-                                {{0,1},{1,1},{2,1}},
-                                {{0,2},{1,2},{2,2}},
-                                // diagonale
-                                {{0,0},{1,1},{2,2}},
-                                //anti-diagonale
-                                {{0,2},{1,1},{2,0}}};
-        for(int i = 0; i < combos.length; i++){
+        for(int i = 0; i < COMBOS.length; i++){
             int compteur = 0;
             int[] caseVide = null;
 
-            for(int j = 0; j < combos[i].length; j++){
-                int ligne = combos[i][j][0];
-                int colonne = combos[i][j][1];
+            for(int j = 0; j < COMBOS[i].length; j++){
+                int ligne = COMBOS[i][j][0];
+                int colonne = COMBOS[i][j][1];
 
                 if(this.plateau[ligne][colonne] == signe){
                     compteur++;
@@ -91,6 +92,23 @@ public class Plateau {
             if(compteur == 2 && caseVide != null){
                 return caseVide;
             }
+        }
+        return null;
+    }
+
+    public int[][] trouverAlignementGagnant(char signe){
+        for(int i = 0; i < COMBOS.length; i++){
+            int cpt = 0;
+            
+            for(int j = 0; j < COMBOS[i].length; j++){
+                int ligne = COMBOS[i][j][0];
+                int colonne = COMBOS[i][j][1];
+
+                if(this.plateau[ligne][colonne] == signe){
+                    cpt++;
+                }
+            }
+            if(cpt == 3) return COMBOS[i];
         }
         return null;
     }
