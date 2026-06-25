@@ -79,15 +79,7 @@ public class PlayingGrid extends Application{
             for(int j = 0; j < 3; j++){
                 cases[i][j] = new Button();
                 cases[i][j].setPrefSize(120, 120);
-                if(i == 0 && j == 0) cases[i][j].setStyle("-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 0 1 1 0;");
-                else if(i == 0 && j == 1) cases[i][j].setStyle("-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 0 1 1 1;");
-                else if(i == 0 && j == 2) cases[i][j].setStyle("-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 0 0 1 1;");
-                else if(i == 1 && j == 0) cases[i][j].setStyle("-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 1 1 1 0;");
-                else if(i == 1 && j == 1) cases[i][j].setStyle("-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black;");
-                else if(i == 1 && j == 2) cases[i][j].setStyle("-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 1 0 1 1;");
-                else if(i == 2 && j == 0) cases[i][j].setStyle("-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 1 1 0 0;");
-                else if(i == 2 && j == 1) cases[i][j].setStyle("-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 1 1 0 1;");
-                else if(i == 2 && j == 2) cases[i][j].setStyle("-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 1 0 0 1;");
+                cases[i][j].setStyle(getStyleCase(i, j));
                 cases[i][j].setCursor(Cursor.HAND);
                 GridPane.setRowIndex(cases[i][j], i);
                 GridPane.setColumnIndex(cases[i][j], j);
@@ -111,6 +103,7 @@ public class PlayingGrid extends Application{
                         rejouer.setCursor(Cursor.HAND);
                         cptHuman++;
                         score.setText(cptHuman + " : " + cptAI);
+                        surlignerVictoire(game.getPlateau().trouverAlignementGagnant(playerHuman.getSigne()), cases);
                         desactiverButtons(cases);
                         return;
                     }
@@ -175,6 +168,7 @@ public class PlayingGrid extends Application{
             rejouer.setCursor(Cursor.HAND);
             cptAI++;
             score.setText(this.cptHuman + " : " + this.cptAI);
+            surlignerVictoire(game.getPlateau().trouverAlignementGagnant(this.playerAI.getSigne()), cases);
             desactiverButtons(cases);
             return;
         }
@@ -190,11 +184,24 @@ public class PlayingGrid extends Application{
         game.changerJoueur();
     }
 
+    private String getStyleCase(int i, int j){
+        if(i == 0 && j == 0) return "-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 0 1 1 0;";
+        else if(i == 0 && j == 1) return "-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 0 1 1 1;";
+        else if(i == 0 && j == 2) return "-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 0 0 1 1;";
+        else if(i == 1 && j == 0) return "-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 1 1 1 0;";
+        else if(i == 1 && j == 1) return "-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black;";
+        else if(i == 1 && j == 2) return "-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 1 0 1 1;";
+        else if(i == 2 && j == 0) return "-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 1 1 0 0;";
+        else if(i == 2 && j == 1) return "-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 1 1 0 1;";
+        else return "-fx-font-size: 34px; -fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 1 0 0 1;";
+    }
+
     private void reset(Game game, Button[][] cases, Label messageGagnant){
         for(int i = 0; i < cases.length; i++){
             for(int j = 0; j < cases[i].length; j++){
                 cases[i][j].setText("");
                 cases[i][j].setDisable(false);
+                cases[i][j].setStyle(getStyleCase(i, j));
             }
         }
         game.reset();
@@ -207,6 +214,10 @@ public class PlayingGrid extends Application{
                 cases[i][j].setDisable(true);
             }
         }
+    }
+
+    private void surlignerVictoire(int[][] alignement, Button[][] cases){
+        for(int[] a : alignement) cases[a[0]][a[1]].setStyle("-fx-background-color: lightgreen; -fx-font-size: 34px;");
     }
 
     public static void main(String[] args) {
