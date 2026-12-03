@@ -217,7 +217,7 @@ public class PlayingGrid extends Application{
     }
 
     private void surlignerVictoire(int[][] alignement, Button[][] cases){
-        for(int[] a : alignement) cases[a[0]][a[1]].setStyle("-fx-background-color: lightgreen; -fx-font-size: 34px;");
+        for(int[] a : alignement) cases[a[0]][a[1]].setStyle(getStyleCase(a[0], a[1]) + "-fx-background-color: lightgreen; -fx-font-size: 34px;");
     }
 
     public static void main(String[] args) {

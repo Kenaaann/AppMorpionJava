@@ -19,6 +19,7 @@ public class Accueil extends Application{
     private PlayerHuman playerHuman = null;
     private PlayerAI playerAI = null;
     private Plateau plateau = new Plateau();
+    private char signeChoisi = ' ';
 
     public PlayerHuman getPlayerHuman(){
         return this.playerHuman;
@@ -66,15 +67,13 @@ public class Accueil extends Application{
         cross.setOnAction(e -> {
             cross.setStyle("-fx-background-color: lightblue; -fx-text-fill: black; -fx-min-width: 100px");
             circle.setStyle("-fx-background-color: lightgray; -fx-text-fill: black; -fx-min-width: 100px");
-            this.playerHuman = new PlayerHuman(username.getText(), 'X');
-            this.playerAI = new PlayerAI("KenanAI", 'O', this.playerHuman.getSigne());
+            signeChoisi = 'X';
         });
 
         circle.setOnAction(e -> {
             circle.setStyle("-fx-background-color: lightblue; -fx-text-fill: black; -fx-min-width: 100px");
             cross.setStyle("-fx-background-color: lightgray; -fx-text-fill: black; -fx-min-width: 100px");
-            this.playerHuman = new PlayerHuman(username.getText(), 'O');
-            this.playerAI = new PlayerAI("KenanAI", 'X', this.playerHuman.getSigne());
+            signeChoisi = 'O';
         });
 
         HBox buttons = new HBox(20, cross, circle);
@@ -87,9 +86,12 @@ public class Accueil extends Application{
         validation.setStyle("-fx-background-color: black; -fx-text-fill: white; -fx-min-width: 200px");
         validation.setCursor(Cursor.HAND);
         validation.setOnAction(e -> {
-            if(username.getText().isEmpty() || this.playerHuman == null ||this.playerAI == null){
+            if(username.getText().isEmpty() || signeChoisi == ' '){
                 erreur.setText("Veuillez remplir votre username et cocher votre signe.");
             } else{
+                this.playerHuman = new PlayerHuman(username.getText(), this.signeChoisi);
+                char carAI = (this.signeChoisi == 'X') ? 'O' : 'X';
+                this.playerAI = new PlayerAI("KenanAI", carAI, this.playerHuman.getSigne());
                 PlayingGrid playingGrid = new PlayingGrid();
                 ChangePage.changePageWithFade(stage, playingGrid.createLayout(this.playerHuman, this.playerAI, this.plateau, stage));
             }
