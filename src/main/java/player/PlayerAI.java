@@ -11,7 +11,6 @@ public class PlayerAI extends Player{
         this.ENNEMY_SIGNE = ennemySigne;
     }
 
-    @Override
     public int[] joeurUnTour(Plateau plateau){
         int[] gagner = plateau.trouverCoupGagnant(this.getSigne());
         int[] bloquer = plateau.trouverCoupGagnant(this.ENNEMY_SIGNE);

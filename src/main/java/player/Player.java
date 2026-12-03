@@ -23,6 +23,4 @@ public abstract class Player {
     public char getSigne(){
         return this.SIGNE;
     }
-
-    public abstract int[] joeurUnTour(Plateau plateau);
 }

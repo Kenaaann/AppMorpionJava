@@ -1,9 +1,7 @@
 package ui;
 
-import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
@@ -17,17 +15,12 @@ import player.PlayerAI;
 import player.PlayerHuman;
 import ui.utilitaires.ChangePage;
 
-public class PlayingGrid extends Application{
+public class PlayingGrid{
     private PlayerHuman playerH = null;
     private PlayerAI playerAI = null;
     private Plateau plateau = new Plateau();
     private int cptHuman = 0;
     private int cptAI = 0;
-
-    @Override
-    public void start (Stage stage){
-        Scene scene = new Scene(createLayout(this.playerH, this.playerAI, this.plateau, stage), 400, 500);
-    }
 
     public VBox createLayout(PlayerHuman playerHuman, PlayerAI playerAI, Plateau plateau, Stage stage){
         stage.setTitle("Morpion");
@@ -218,9 +211,5 @@ public class PlayingGrid extends Application{
 
     private void surlignerVictoire(int[][] alignement, Button[][] cases){
         for(int[] a : alignement) cases[a[0]][a[1]].setStyle(getStyleCase(a[0], a[1]) + "-fx-background-color: lightgreen; -fx-font-size: 34px;");
-    }
-
-    public static void main(String[] args) {
-        launch(args);
     }
 }
