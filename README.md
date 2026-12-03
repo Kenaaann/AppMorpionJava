@@ -1,18 +1,61 @@
-## Getting Started
+# Morpion — Java / JavaFX
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Jeu de morpion en Java avec interface graphique JavaFX, où l'on affronte une IA (à base de règles).
 
-## Folder Structure
+<p align="center">
+  <img src="screenshots/accueil.png" width="300">
+  <img src="screenshots/partie.png" width="300">
+</p>
 
-The workspace contains two folders by default, where:
+## Fonctionnalités
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+- Choix du pseudo et du signe (X ou O)
+- Joueur qui commence tiré au hasard
+- IA adversaire qui cherche à gagner et bloque vos coups
+- Surlignage de l'alignement gagnant
+- Compteur de score et bouton « Rejouer »
+- Transitions animées entre les écrans
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+## Lancer le projet
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+**Prérequis :** Java 21+ et Maven
 
-## Dependency Management
+```bash
+git clone https://github.com/Kenaaann/AppMorpionJava.git
+cd AppMorpionJava
+mvn javafx:run
+```
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## Architecture
+
+```
+src/main/java/
+├── model/    → logique du jeu (Plateau, Game)
+├── player/   → joueurs (Player abstraite, PlayerHuman, PlayerAI)
+└── ui/       → interface JavaFX (Accueil, PlayingGrid)
+```
+
+La logique du jeu est indépendante de l'interface : le package `model` ne dépend pas de JavaFX.
+
+## Fonctionnement de l'IA
+
+À chaque tour, l'IA (à base de règles) :
+1. joue le coup gagnant si elle en a un ;
+2. sinon, bloque le joueur s'il est sur le point de gagner ;
+3. sinon, joue une case libre au hasard.
+
+Les 8 alignements possibles (3 lignes, 3 colonnes, 2 diagonales) sont stockés dans un tableau, ce qui permet de tous les vérifier en un seul parcours.
+
+## Améliorations prévues
+
+- [ ] IA imbattable avec l'algorithme minimax
+- [ ] Tests unitaires JUnit
+
+## Technologies
+
+Java 21 · JavaFX 21 · Maven
+
+## Auteur
+
+Kenan Yumer — étudiant en BUT Informatique à l'IUT de Lille
+[LinkedIn](https://www.linkedin.com/in/kenan-yumer) · [GitHub](https://github.com/Kenaaann)
