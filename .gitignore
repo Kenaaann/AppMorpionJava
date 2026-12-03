@@ -1,2 +1,7 @@
 .vscode/
+.idea/
+*.iml
 /bin/
+/target/
+/lib/
+.DS_store
